@@ -18,28 +18,29 @@
 # Product-specific compile-time definitions.
 #
 
-ifneq ($(BUILD_TINY_ANDROID), true)
-	# enabling the qcom new libgps library instead of google's  libgps  
-	 BOARD_GPS_LIBRARIES := libloc_api
+ifeq ($(QC_PROP),true)
+    BOARD_USES_QCOM_HARDWARE := true
+    BOARD_USES_QCOM_7x_CHIPSET := true
+    BOARD_USE_QCOM_TESTONLY := true
+    BOARD_USES_ADRENO_130 := true
+    
+    ifneq ($(BUILD_TINY_ANDROID), true)
+    #enabling the qcom  new libgps
+    BOARD_GPS_LIBRARIES := libloc_api
+    BOARD_HAVE_BLUETOOTH := true
+    USE_CAMERA_STUB := true
+    endif   # !BUILD_TINY_ANDROID
 
-	# BOARD_CAMERA_LIBRARIES := libcamera
+else
+    BOARD_USES_GENERIC_AUDIO := true
+    USE_CAMERA_STUB := true
 
-	BOARD_HAVE_BLUETOOTH := true
+endif # QC_PROP
 
-	# XXX use generic audio until we integrate qcom proprietary audio
-	# BOARD_USES_GENERIC_AUDIO := true
-	# XXX use camera stub until we integrate qcom proprietary camera
-	USE_CAMERA_STUB := true
-endif   # !BUILD_TINY_ANDROID
-
-BOARD_USES_QCOM_HARDWARE := true
-BOARD_USES_QCOM_7x_CHIPSET := true
 
 TARGET_NO_BOOTLOADER := true
 TARGET_NO_KERNEL := false
 TARGET_NO_RADIOIMAGE := true
-BOARD_USE_QCOM_TESTONLY := true
-BOARD_USES_ADRENO_130 := true
 
 TARGET_BOOTLOADER_LIBS := \
 	libboot_board_ffa \
